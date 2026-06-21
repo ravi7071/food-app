@@ -13,9 +13,14 @@ async function startServer() {
   // Maximize payload limits for base64 image uploads
   app.use(express.json({ limit: "15mb" }));
 
-  // Initialize Gemini API client
+  // Initialize Gemini API client with support for GOOGLE_API_KEY or GEMINI_API_KEY fallback
+  const apiKey = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    console.warn("Warning: Neither GOOGLE_API_KEY nor GEMINI_API_KEY is defined in environment variables.");
+  }
+
   const ai = new GoogleGenAI({
-    apiKey: process.env.GEMINI_API_KEY,
+    apiKey: apiKey || "",
     httpOptions: {
       headers: {
         "User-Agent": "aistudio-build",
