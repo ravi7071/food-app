@@ -13,10 +13,10 @@ async function startServer() {
   // Maximize payload limits for base64 image uploads
   app.use(express.json({ limit: "15mb" }));
 
-  // Initialize Gemini API client with support for GOOGLE_API_KEY or GEMINI_API_KEY fallback
-  const apiKey = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
+  // Initialize Gemini API client using GOOGLE_API_KEY
+  const apiKey = process.env.GOOGLE_API_KEY;
   if (!apiKey) {
-    console.warn("Warning: Neither GOOGLE_API_KEY nor GEMINI_API_KEY is defined in environment variables.");
+    console.warn("Warning: GOOGLE_API_KEY is not defined in environment variables.");
   }
 
   const ai = new GoogleGenAI({
